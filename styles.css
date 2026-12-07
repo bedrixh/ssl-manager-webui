@@ -250,7 +250,6 @@ tbody tr:hover { background: #fbfcff; }
   .modal-footer { padding-right: 18px; padding-left: 18px; }
 }
 @media (max-width: 390px) {
-  .home-page .stats-grid { grid-template-columns: 1fr; }
   .home-page .hero-panel { padding: 22px 17px; }
   .home-page .hero-copy h2 { font-size: 21px; }
   .form-grid { grid-template-columns: 1fr; }
@@ -403,7 +402,6 @@ tbody tr:hover { background: #fbfcff; }
   .main-content { margin-left: 0; }
   .topbar-right { display: none; }
   .hero-panel { grid-template-columns: 1fr; padding: 25px 20px; }
-  .home-page .hero-copy h2 br { display: none; }
   .hero-certificate { display: none; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quick-grid { grid-template-columns: 1fr; }
@@ -414,4 +412,7 @@ tbody tr:hover { background: #fbfcff; }
   .certificate-editor header { grid-template-columns: 31px minmax(0, 1fr); }
   .certificate-editor header .status-badge { grid-column: 2; justify-self: start; }
   .page-footer { flex-direction: column; }
+}
+@media (max-width: 390px) {
+  .home-page .stats-grid { grid-template-columns: 1fr; }
 }
