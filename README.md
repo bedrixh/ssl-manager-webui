@@ -1,27 +1,34 @@
-# SSL Manager – webové rozhraní
+# SSL Manager – vibecoded konfigurátor
 
-Responzivní webové rozhraní pro přípravu konfigurace aplikace SSL Manager, která spravuje self-signed SSL certifikáty a certifikační autority. Rozhraní je vytvořené v HTML, CSS a JavaScriptu bez CSS a JavaScript frameworků. Certifikáty samo negeneruje; ukládá jejich parametry v prohlížeči a připravuje konfigurační soubor pro serverovou aplikaci.
+Vibecoded webové rozhraní pro vizuální přípravu konfigurace aplikace [`bedrixh/ssl-manager`](https://github.com/bedrixh/ssl-manager). Umožňuje spravovat certifikační autority, serverové certifikáty a nastavení daemonu a exportovat jejich konfiguraci do JSON. Samo certifikáty negeneruje ani neobnovuje; nemá backend ani přihlašování. Je vytvořené v HTML, CSS a JavaScriptu bez CSS a JavaScript frameworků.
 
-## Spuštění
+## Spuštění a ukládání dat
 
-Otevřete `index.html` v moderním prohlížeči, případně použijte již běžící lokální webový server. Data se ukládají do `localStorage` pro danou webovou adresu a profil prohlížeče; nemají automatickou dobu expirace a zůstávají uložená, dokud je nesmažete v aplikaci nebo nevymažete data webu v prohlížeči. Nový profil neobsahuje žádné serverové certifikáty.
+Otevřete projekt v moderním prohlížeči, nejlépe přes lokální webový server. Data se ukládají do `localStorage` pro danou webovou adresu a profil prohlížeče; nejsou sdílena mezi prohlížeči ani zařízeními. Uložení nemá automatickou dobu expirace. Data zůstanou v prohlížeči, dokud je nesmažete tlačítkem **Smazat vše** nebo nevymažete data webu v nastavení prohlížeče.
 
-## Stránky a funkce
+Nový profil obsahuje výchozí konfigurovatelnou autoritu `RootCA`, ale žádné serverové certifikáty.
 
-- **Úvod (`index.html`)** – souhrn aktuálních certifikátů, certifikačních autorit, intervalu daemonu a stavu konfigurace; rozložení se přizpůsobuje šířce obrazovky.
-- **Certifikační autority (`nastaveni-ca.html`)** – přidání, úprava a odebrání více CA s kontrolou povinných údajů, e-mailu a platnosti. CA používanou serverovým certifikátem nelze odebrat.
-- **Serverové certifikáty (`nastaveni-certifikatu.html`)** – správa certifikátů, DNS názvů, IP adres, cesty, platnosti, prahu obnovy a podepisující CA; seznam lze vyhledávat podle názvu, DNS, IP, cesty, organizace, e-mailu nebo CA.
-- **Výchozí hodnoty a daemon (`nastaveni.html`)** – výchozí parametry certifikátů, interval obnovy, `LiveConfigReload` a notification webhooky s URL, `PostData` a volbou oznámení při úspěchu či chybě.
-- **Konfigurace (`konfigurace.html`)** – náhled, validace, kopírování a stažení výsledného JSON; import JSON po ověření dat nahradí aktuální konfiguraci v prohlížeči. Stránka obsahuje také možnost smazat všechna lokální data.
+## Stránky
 
-Import a export používají JSON strukturu aplikace SSL Manager: `CACertificates`, `CertificatesDefaults`, `Certificates` a `Daemon`. Import kontroluje strukturu a hodnoty před změnou uložených dat a upozorní na jejich nahrazení. Konfiguraci vždy ověřte v cílovém prostředí; zejména cesty k souborům, vlastníky a oprávnění.
+- **Úvod (`index.html`)** – přehled počtu certifikátů a autorit, intervalu daemonu a stavu konfigurace; responzivní rozložení pro různé šířky obrazovky.
+- **Certifikační autority (`nastaveni-ca.html`)** – přidání, úprava a odebrání více CA. Formulář kontroluje povinné hodnoty, formát e-mailu a platnost. CA používanou serverovým certifikátem nelze smazat a v konfiguraci musí zůstat alespoň jedna.
+- **Serverové certifikáty (`nastaveni-certifikatu.html`)** – správa DNS názvů, IP adres, cesty, organizace, e-mailu, platnosti, prahu obnovy a podepisující CA. Formulář ověřuje DNS, IP, rozsahy platnosti a výběr existující CA. Vyhledávání prochází název, DNS, IP, cestu, organizaci, e-mail i CA.
+- **Výchozí hodnoty a daemon (`nastaveni.html`)** – výchozí parametry certifikátů, výchozí CA, interval obnovy, `LiveConfigReload` a notification webhooky. Webhook obsahuje URL, `PostData` ve formě JSON objektu a přepínače pro oznámení při úspěchu nebo chybě. Textové hodnoty `PostData` mohou používat proměnné ssl-manageru, například `%status%` a `%message%`.
+- **Konfigurace (`konfigurace.html`)** – náhled výsledného JSON, validace, kopírování do schránky, stažení souboru, import JSON a smazání všech lokálních dat.
+
+## Import a export konfigurace
+
+Export používá JSON pole `CACertificates`, `CertificatesDefaults`, `Certificates` a `Daemon`. Import před uložením kontroluje strukturu a hodnoty, zobrazí potvrzení a až poté nahradí aktuální data. Vedle plurálních názvů polí podporuje také jednotná `CACertificate`, `Certificate` a `Daemon.NotificationWebhook`, která mohou být použita v konfiguracích odvozených z Go/TOML tagů. Chybějící údaje jednotlivých certifikátů se doplní z `CertificatesDefaults`, pokud to pravidla konfigurace umožňují.
+
+Před použitím konfigurace na serveru ověřte, že cesty, vlastníci a oprávnění odpovídají cílovému prostředí.
 
 ## Soubory
 
 - `index.html` – úvodní stránka,
-- `konfigurace.html` – náhled, import a export konfigurace,
+- `konfigurace.html` – import, validace a export konfigurace,
 - `nastaveni-ca.html` – správa certifikačních autorit,
-- `nastaveni-certifikatu.html` – správa serverových certifikátů a vyhledávání,
+- `nastaveni-certifikatu.html` – správa a vyhledávání certifikátů,
 - `nastaveni.html` – výchozí hodnoty, daemon a webhooky,
 - `styles.css` – společný vzhled a responzivní breakpointy,
-- `app.js` – validace, interakce, import/export JSON a ukládání v `localStorage`.
+- `app.js` – formuláře, validace, lokální ukládání a import/export JSON,
+- `kucera_bedrich.txt` – téma semestrálního projektu.
