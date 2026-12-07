@@ -30,5 +30,7 @@ Před použitím konfigurace na serveru ověřte, že cesty, vlastníci a opráv
 - `nastaveni-certifikatu.html` – správa a vyhledávání certifikátů,
 - `nastaveni.html` – výchozí hodnoty, daemon a webhooky,
 - `styles.css` – společný vzhled a responzivní breakpointy,
-- `app.js` – formuláře, validace, lokální ukládání a import/export JSON,
+- `app.js` – inicializace skriptu stránky,
+- `app-core.js` – sdílené úložiště, validace a sestavení konfigurace,
+- `app-home.js`, `app-authorities.js`, `app-certificates.js`, `app-settings.js` a `app-configuration.js` – logika jednotlivých stránek,
 - `kucera_bedrich.txt` – téma semestrálního projektu.
