@@ -53,6 +53,17 @@
                   <div id="webhookList" class="webhook-list"></div>
                   <p class="webhook-empty" id="emptyWebhooks">Žádné webhooky. Oznámení nebudou odesílána.</p>
                 </div>
+                <template id="webhookCardTemplate">
+                  <article class="webhook-card">
+                    <div class="webhook-card-header"><strong></strong><button class="button button-secondary remove-webhook" type="button">Odebrat</button></div>
+                    <div class="form-grid">
+                      <label class="field"><span>Název</span><input name="webhookName" required maxlength="100"></label>
+                      <label class="field"><span>URL adresa</span><input name="webhookUrl" type="url" required placeholder="https://example.cz/webhook"></label>
+                      <label class="field field-full"><span>PostData (JSON objekt)</span><textarea name="webhookPostData" rows="3" spellcheck="false"></textarea><small>PostData může obsahovat proměnné ssl-manageru, například <code>{"text":"ssl-manager %status% - %message%"}</code>. Hodnoty musí být textové řetězce.</small></label>
+                    </div>
+                    <div class="webhook-options"><label><input name="notifyFail" type="checkbox"> Odeslat při neúspěchu</label><label><input name="notifySuccess" type="checkbox"> Odeslat při úspěchu</label></div>
+                  </article>
+                </template>
               </div>
               <footer class="modal-footer"><button class="button button-primary" type="submit">Uložit nastavení</button></footer>
             </section>

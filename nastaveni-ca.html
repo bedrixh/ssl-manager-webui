@@ -35,6 +35,20 @@
             <p>Přidejte CA, která bude podepisovat vaše certifikáty.</p>
             <button class="button button-primary button-small" type="button" id="emptyAddAuthority">Přidat certifikační autoritu</button>
           </div>
+          <template id="authorityCardTemplate">
+            <article class="certificate-editor">
+              <header><div class="cert-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2 4.5 2-1-9"/></svg></div><div><span data-authority-index></span><h2></h2></div><span class="status-badge badge-active">Aktivní</span></header>
+              <div class="form-grid">
+                <label class="field field-full"><span>Název autority</span><input name="name" required></label>
+                <label class="field field-full"><span>Umístění certifikátu</span><input name="path" required></label>
+                <label class="field"><span>Organizace</span><input name="organization" required></label>
+                <label class="field"><span>E-mail správce</span><input name="email" type="email" required></label>
+                <label class="field"><span>Platnost (dní)</span><input name="validDays" type="number" min="1" required></label>
+                <label class="field"><span>Upozornit před expirací (dní)</span><input name="renewThreshold" type="number" min="1" required></label>
+              </div>
+              <footer class="editor-actions"><button class="button button-primary save-authority" type="button">Uložit</button><button class="button button-secondary delete-authority" type="button">Smazat</button></footer>
+            </article>
+          </template>
           <footer class="page-footer"><span>SSL Manager <span class="footer-separator">·</span> Webové rozhraní</span><span>Certifikační autorita <span class="footer-separator">·</span> RootCA</span></footer>
         </div>
       </main>

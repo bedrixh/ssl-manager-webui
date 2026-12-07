@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { CONFIG_SETTINGS_KEY, getConfigSettings, getAuthorities, saveJson, showToast } = window.SslManager;
+  const { CONFIG_SETTINGS_KEY, getConfigSettings, getAuthorities, saveJson, fillFields, cloneTemplate, showToast } = window.SslManager;
 
   function setupGlobalSettingsPage() {
       const form = document.getElementById("globalSettingsForm");
@@ -29,12 +29,14 @@
         authoritySelect.required = false;
       }
 
-      form.elements.validDays.value = defaults.ValidDays;
-      form.elements.renewThresholdDays.value = defaults.RenewThresholdDays;
-      form.elements.organizationName.value = defaults.OrganizationName;
-      form.elements.email.value = defaults.Email;
-      form.elements.renewIntervalDays.value = settings.Daemon.RenewIntervalDays;
-      form.elements.liveConfigReload.value = settings.Daemon.LiveConfigReload || "";
+      fillFields(form, {
+        validDays: defaults.ValidDays,
+        renewThresholdDays: defaults.RenewThresholdDays,
+        organizationName: defaults.OrganizationName,
+        email: defaults.Email,
+        renewIntervalDays: settings.Daemon.RenewIntervalDays,
+        liveConfigReload: settings.Daemon.LiveConfigReload || "",
+      });
       const webhookList = document.getElementById("webhookList");
       const emptyWebhooks = document.getElementById("emptyWebhooks");
 
@@ -45,27 +47,15 @@
       }
 
       function createWebhookCard(webhook, index) {
-        const card = document.createElement("article");
-        card.className = "webhook-card";
-        card.innerHTML = `
-          <div class="webhook-card-header">
-            <strong>Webhook ${index + 1}</strong>
-            <button class="button button-secondary remove-webhook" type="button">Odebrat</button>
-          </div>
-          <div class="form-grid">
-            <label class="field"><span>Název</span><input name="webhookName" required maxlength="100"></label>
-            <label class="field"><span>URL adresa</span><input name="webhookUrl" type="url" required placeholder="https://example.cz/webhook"></label>
-            <label class="field field-full"><span>PostData (JSON objekt)</span><textarea name="webhookPostData" rows="3" spellcheck="false"></textarea><small>PostData může obsahovat proměnné ssl-manageru, například <code>{"text":"ssl-manager %status% - %message%"}</code>. Hodnoty musí být textové řetězce.</small></label>
-          </div>
-          <div class="webhook-options">
-            <label><input name="notifyFail" type="checkbox"> Odeslat při neúspěchu</label>
-            <label><input name="notifySuccess" type="checkbox"> Odeslat při úspěchu</label>
-          </div>`;
-        card.querySelector('[name="webhookName"]').value = webhook.Name;
-        card.querySelector('[name="webhookUrl"]').value = webhook.Url;
-        card.querySelector('[name="webhookPostData"]').value = JSON.stringify(webhook.PostData, null, 2);
-        card.querySelector('[name="notifyFail"]').checked = webhook.NotifyFail;
-        card.querySelector('[name="notifySuccess"]').checked = webhook.NotifySuccess;
+        const card = cloneTemplate("webhookCardTemplate");
+        card.querySelector(".webhook-card-header strong").textContent = `Webhook ${index + 1}`;
+        fillFields(card, {
+          webhookName: webhook.Name,
+          webhookUrl: webhook.Url,
+          webhookPostData: JSON.stringify(webhook.PostData, null, 2),
+          notifyFail: webhook.NotifyFail,
+          notifySuccess: webhook.NotifySuccess,
+        });
         return card;
       }
 

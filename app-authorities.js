@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { AUTHORITIES_KEY, ACTIVE_AUTHORITY_KEY, defaultAuthority, readJson, getAuthorities, getCertificates, saveJson, showToast } = window.SslManager;
+  const { AUTHORITIES_KEY, ACTIVE_AUTHORITY_KEY, CERTIFICATES_KEY, defaultAuthority, readJson, getAuthorities, getCertificates, saveJson, fillFields, cloneTemplate, validateManagedFields, showToast } = window.SslManager;
 
   function setupAuthorityPage() {
     const grid = document.getElementById("authorityGrid");
@@ -14,33 +14,13 @@
     }
 
     function createAuthorityCard(authority, index) {
-      const card = document.createElement("article");
-      card.className = "certificate-editor";
+      const card = cloneTemplate("authorityCardTemplate");
       card.dataset.authorityId = authority.id;
       card.dataset.cliFields = JSON.stringify(authority.cliFields || {});
-      card.innerHTML = `
-        <header>
-          <div class="cert-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2 4.5 2-1-9"/></svg></div>
-          <div><span>CERTIFIKAČNÍ AUTORITA ${String(index + 1).padStart(2, "0")}</span><h2></h2></div>
-          <span class="status-badge badge-active">Aktivní</span>
-        </header>
-        <div class="form-grid">
-          <label class="field field-full"><span>Název autority</span><input name="name" required></label>
-          <label class="field field-full"><span>Umístění certifikátu</span><input name="path" required></label>
-          <label class="field"><span>Organizace</span><input name="organization" required></label>
-          <label class="field"><span>E-mail správce</span><input name="email" type="email" required></label>
-          <label class="field"><span>Platnost (dní)</span><input name="validDays" type="number" min="1" required></label>
-          <label class="field"><span>Upozornit před expirací (dní)</span><input name="renewThreshold" type="number" min="1" required></label>
-        </div>
-        <footer class="editor-actions">
-          <button class="button button-primary save-authority" type="button">Uložit</button>
-          <button class="button button-secondary delete-authority" type="button">Smazat</button>
-        </footer>`;
+      card.querySelector("[data-authority-index]").textContent =
+        `CERTIFIKAČNÍ AUTORITA ${String(index + 1).padStart(2, "0")}`;
       card.querySelector("header h2").textContent = authority.name;
-      for (const [name, value] of Object.entries(authority)) {
-        const field = card.querySelector(`[name="${name}"]`);
-        if (field) field.value = value;
-      }
+      fillFields(card, authority);
       return card;
     }
 
@@ -74,17 +54,12 @@
           if (!field.reportValidity()) return;
         }
         const next = readAuthorityCard(card);
-        if (![next.name, next.path, next.organization, next.email].every(Boolean)) {
-          showToast("Vyplňte název, umístění, organizaci a e-mail CA.");
-          return;
-        }
-        if (!Number.isInteger(next.validDays) || next.validDays < 1 ||
-          !Number.isInteger(next.renewThreshold) || next.renewThreshold < 1) {
-          showToast("Platnost a práh obnovy CA musí být kladná celá čísla.");
-          return;
-        }
-        if (next.renewThreshold > next.validDays) {
-          showToast("Upozornění na obnovu nesmí být delší než platnost CA.");
+        const validationError = validateManagedFields({
+          ...next,
+          renewThresholdDays: next.renewThreshold,
+        }, "CA", true);
+        if (validationError) {
+          showToast(validationError);
           return;
         }
         if (authorities.some((authority) => authority.id !== next.id &&

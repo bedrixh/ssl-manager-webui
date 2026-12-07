@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { CERTIFICATES_KEY, defaultAuthority, getAuthorities, getAuthority, getCertificates, getConfigSettings, isValidIP, isValidDNSName, saveJson, showToast } = window.SslManager;
+  const { CERTIFICATES_KEY, getAuthorities, getAuthority, getCertificates, getConfigSettings, saveJson, fillFields, cloneTemplate, validateManagedFields, validateSubjectNames, showToast } = window.SslManager;
 
   function certificateFromCard(card) {
     const values = card.querySelectorAll("[name]");
@@ -31,43 +31,23 @@
   }
 
   function createCertificateCard(certificate, index, saved = true) {
-    const card = document.createElement("article");
-    card.className = "certificate-editor";
+    const card = cloneTemplate("certificateCardTemplate");
     card.dataset.certificateId = certificate.id;
     card.dataset.saved = String(saved);
     card.dataset.cliFields = JSON.stringify(certificate.cliFields || {});
-    card.innerHTML = `
-      <header>
-        <div class="cert-row-icon"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v12H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg></div>
-        <div><span>KONFIGURACE ${String(index + 1).padStart(2, "0")}</span><h2></h2></div>
-        <span class="status-badge badge-active">Aktivní</span>
-      </header>
-      <div class="form-grid">
-        <label class="field field-full"><span>Název certifikátu</span><input name="name"></label>
-        <label class="field field-full"><span>Domény (DNS)</span><textarea name="domains" rows="2"></textarea></label>
-        <label class="field"><span>IP adresy</span><input name="ips"></label>
-        <label class="field"><span>Umístění</span><input name="path"></label>
-        <label class="field"><span>Organizace</span><input name="organization"></label>
-        <label class="field"><span>E-mail správce</span><input name="email" type="email"></label>
-        <label class="field"><span>Platnost</span><input name="validDays" type="number" min="1"></label>
-        <label class="field"><span>Práh obnovy (dní)</span><input name="renewThresholdDays" type="number" min="1"></label>
-        <label class="field"><span>Certifikační autorita</span><select name="authority"></select></label>
-      </div>
-      <footer class="editor-actions">
-        <button class="button button-primary save-certificate" type="button">Uložit</button>
-        <button class="button button-secondary delete-certificate" type="button">Smazat</button>
-      </footer>`;
-    card.querySelector("header h2").textContent = certificate.name;
-    card.querySelector('[name="name"]').value = certificate.name;
-    card.querySelector('[name="domains"]').value = certificate.domains.join("\n");
-    card.querySelector('[name="ips"]').value = (certificate.ips || []).join(", ");
-    card.querySelector('[name="path"]').value = certificate.path;
+    card.querySelector("[data-certificate-index]").textContent =
+      `KONFIGURACE ${String(index + 1).padStart(2, "0")}`;
     const defaults = getConfigSettings().CertificatesDefaults;
-    card.querySelector('[name="organization"]').value = certificate.organization || defaults.OrganizationName;
-    card.querySelector('[name="email"]').value = certificate.email || defaults.Email;
-    card.querySelector('[name="validDays"]').value = certificate.validDays || defaults.ValidDays;
-    card.querySelector('[name="renewThresholdDays"]').value =
-      certificate.renewThresholdDays || defaults.RenewThresholdDays;
+    fillFields(card, {
+      ...certificate,
+      domains: certificate.domains.join("\n"),
+      ips: (certificate.ips || []).join(", "),
+      organization: certificate.organization || defaults.OrganizationName,
+      email: certificate.email || defaults.Email,
+      validDays: certificate.validDays || defaults.ValidDays,
+      renewThresholdDays: certificate.renewThresholdDays || defaults.RenewThresholdDays,
+    });
+    card.querySelector("header h2").textContent = certificate.name;
     fillAuthoritySelect(card.querySelector('[name="authority"]'), certificate.authority);
     return card;
   }
@@ -140,30 +120,10 @@
       if (saveButton) {
         const card = saveButton.closest(".certificate-editor");
         const certificate = certificateFromCard(card);
-        if (!certificate.name || !certificate.path) {
-          showToast("Vyplňte název a umístění certifikátu.");
-          return;
-        }
-        if (!Number.isInteger(certificate.validDays) || certificate.validDays < 1) {
-          showToast("Platnost certifikátu musí být kladné celé číslo.");
-          return;
-        }
-        if (!Number.isInteger(certificate.renewThresholdDays) || certificate.renewThresholdDays < 1) {
-          showToast("Práh obnovy musí být kladné celé číslo.");
-          return;
-        }
-        if (certificate.validDays < certificate.renewThresholdDays) {
-          showToast("Platnost certifikátu nesmí být kratší než práh obnovy.");
-          return;
-        }
-        const invalidIP = certificate.ips.find((ip) => !isValidIP(ip));
-        if (invalidIP) {
-          showToast(`IP adresa „${invalidIP}“ není platná.`);
-          return;
-        }
-        const invalidDNS = certificate.domains.find((domain) => !isValidDNSName(domain));
-        if (invalidDNS) {
-          showToast(`DNS název „${invalidDNS}“ není platný.`);
+        const validationError = validateManagedFields(certificate, "Certifikát", true) ||
+          validateSubjectNames(certificate, "Certifikát");
+        if (validationError) {
+          showToast(validationError);
           return;
         }
         if (!certificate.domains.length && !certificate.ips.length) {

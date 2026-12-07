@@ -80,6 +80,38 @@
       /^[a-z\d](?:[a-z\d-]*[a-z\d])?$/i.test(label));
   }
 
+  function validateManagedFields(item, label, requirePositiveThreshold = false) {
+    const subject = `${label} „${item.name || "bez názvu"}“`;
+    if (![item.name, item.path, item.organization, item.email]
+      .every((value) => typeof value === "string" && value.trim())) {
+      return `${subject} nemá vyplněný název, cestu, organizaci nebo e-mail.`;
+    }
+    if (!Number.isInteger(item.validDays) || item.validDays <= 0 ||
+      !Number.isInteger(item.renewThresholdDays) ||
+      (requirePositiveThreshold && item.renewThresholdDays <= 0) ||
+      item.validDays < item.renewThresholdDays) {
+      return `${subject} má neplatnou platnost nebo práh obnovy.`;
+    }
+    return "";
+  }
+
+  function validateSubjectNames(item, label) {
+    const subject = `${label} „${item.name || "bez názvu"}“`;
+    if (item.ips !== undefined && (!Array.isArray(item.ips) ||
+      item.ips.some((ip) => typeof ip !== "string"))) {
+      return `${subject} má IPs v nesprávném formátu.`;
+    }
+    const invalidIP = (item.ips || []).find((ip) => !isValidIP(ip));
+    if (item.domains !== undefined && (!Array.isArray(item.domains) ||
+      item.domains.some((name) => typeof name !== "string"))) {
+      return `${subject} má DNSNames v nesprávném formátu.`;
+    }
+    if (invalidIP) return `${subject} obsahuje neplatnou IP adresu „${invalidIP}“.`;
+    const invalidDNS = (item.domains || []).find((name) => !isValidDNSName(name));
+    if (invalidDNS) return `${subject} obsahuje neplatný DNS název „${invalidDNS}“.`;
+    return "";
+  }
+
   function defaultConfigSettings() {
     const authority = getAuthority();
     return {
@@ -132,6 +164,17 @@
 
   function saveJson(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  function fillFields(container, values) {
+    for (const [name, value] of Object.entries(values)) {
+      const field = container.querySelector(`[name="${name}"]`);
+      if (field) field.type === "checkbox" ? field.checked = Boolean(value) : field.value = value ?? "";
+    }
+  }
+
+  function cloneTemplate(id) {
+    return document.getElementById(id).content.firstElementChild.cloneNode(true);
   }
 
   function showToast(message) {
@@ -225,44 +268,36 @@
       }
     }
 
-    for (const certificate of configuration.CACertificates) {
-      if (![certificate.Name, certificate.Path, certificate.OrganizationName, certificate.Email]
-        .every((value) => typeof value === "string" && value.trim())) {
-        return `CA „${certificate.Name || "bez názvu"}“ nemá vyplněný název, cestu, organizaci nebo e-mail.`;
-      }
-      if (!Number.isInteger(certificate.ValidDays) || certificate.ValidDays <= 0 ||
-        !Number.isInteger(certificate.RenewThresholdDays) ||
-        certificate.ValidDays < certificate.RenewThresholdDays) {
-        return `CA „${certificate.Name}“ má neplatnou platnost nebo práh obnovy.`;
+    const records = [
+      [configuration.CACertificates, "CA"],
+      [configuration.Certificates, "Certifikát"],
+    ];
+    for (const [items, label] of records) {
+      for (const certificate of items) {
+        const fields = {
+          name: certificate.Name,
+          path: certificate.Path,
+          organization: certificate.OrganizationName,
+          email: certificate.Email,
+          validDays: certificate.ValidDays,
+          renewThresholdDays: certificate.RenewThresholdDays,
+        };
+        const fieldsError = validateManagedFields(fields, label);
+        if (fieldsError) return fieldsError;
+        if (label === "CA") continue;
+
+        const namesError = validateSubjectNames({
+          ...fields,
+          ips: certificate.IPs,
+          domains: certificate.DNSNames,
+        }, label);
+        if (namesError) return namesError;
+        if (!configuration.CACertificates.some((authority) => authority.Name === certificate.CACertName)) {
+          return `Certifikát „${certificate.Name}“ odkazuje na neexistující CA „${certificate.CACertName}“.`;
+        }
       }
     }
 
-    for (const certificate of configuration.Certificates) {
-      if (![certificate.Name, certificate.Path, certificate.OrganizationName, certificate.Email]
-        .every((value) => typeof value === "string" && value.trim())) {
-        return `Certifikát „${certificate.Name || "bez názvu"}“ nemá vyplněný název, cestu, organizaci nebo e-mail.`;
-      }
-      if (!Number.isInteger(certificate.ValidDays) || certificate.ValidDays <= 0 ||
-        !Number.isInteger(certificate.RenewThresholdDays) ||
-        certificate.ValidDays < certificate.RenewThresholdDays) {
-        return `Certifikát „${certificate.Name}“ má neplatnou platnost nebo práh obnovy.`;
-      }
-      if (certificate.IPs !== undefined && (!Array.isArray(certificate.IPs) ||
-        certificate.IPs.some((ip) => typeof ip !== "string"))) {
-        return `Certifikát „${certificate.Name}“ má IPs v nesprávném formátu.`;
-      }
-      const invalidIP = (certificate.IPs || []).find((ip) => !isValidIP(ip));
-      if (certificate.DNSNames !== undefined && (!Array.isArray(certificate.DNSNames) ||
-        certificate.DNSNames.some((name) => typeof name !== "string"))) {
-        return `Certifikát „${certificate.Name}“ má DNSNames v nesprávném formátu.`;
-      }
-      if (invalidIP) return `Certifikát „${certificate.Name}“ obsahuje neplatnou IP adresu „${invalidIP}“.`;
-      const invalidDNS = (certificate.DNSNames || []).find((name) => !isValidDNSName(name));
-      if (invalidDNS) return `Certifikát „${certificate.Name}“ obsahuje neplatný DNS název „${invalidDNS}“.`;
-      if (!configuration.CACertificates.some((authority) => authority.Name === certificate.CACertName)) {
-        return `Certifikát „${certificate.Name}“ odkazuje na neexistující CA „${certificate.CACertName}“.`;
-      }
-    }
     return "";
   }
 
@@ -281,9 +316,13 @@
     getCertificates,
     isValidIP,
     isValidDNSName,
+    validateManagedFields,
+    validateSubjectNames,
     defaultConfigSettings,
     getConfigSettings,
     saveJson,
+    fillFields,
+    cloneTemplate,
     showToast,
     buildConfiguration,
     validateConfiguration,
