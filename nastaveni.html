@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>SSL Manager | Výchozí hodnoty a daemon</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm6 5v2"/></svg></span><span class="brand-copy"><strong>ssl<span>manager</span></strong><small>CERTIFICATE CONTROL</small></span></a>
+        <div class="nav-caption">SPRÁVA</div>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+          <a class="nav-item" href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Úvod</a>
+          <a class="nav-item" href="konfigurace.html"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v12H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>Konfigurace</a>
+          <a class="nav-item" href="nastaveni-ca.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2 4.5 2-1-9"/></svg>Certifikační autorita</a>
+          <a class="nav-item" href="nastaveni-certifikatu.html"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M18 12h3M3 12h3M12 3v3M12 18v3"/></svg>Nastavení certifikátů</a>
+          <a class="nav-item active" href="nastaveni.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/></svg>Výchozí hodnoty a daemon</a>
+        </nav>
+        <div class="sidebar-bottom"><div class="profile"><div class="avatar">SM</div><div class="profile-copy"><strong>Správce</strong><small>Lokální prostředí</small></div></div></div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar"><div class="breadcrumbs"><span>Prostředí</span><span class="crumb-divider">/</span><strong>Výchozí hodnoty a daemon</strong></div><div class="topbar-right"><span class="demo-pill"><span></span> GLOBÁLNÍ NASTAVENÍ</span></div></header>
+        <div class="page-wrap">
+          <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> KONFIGURACE SSL-MANAGERU</div><h1>Výchozí hodnoty a daemon</h1><p>Nastavení použitá při exportu konfigurace pro generování a obnovu certifikátů.</p></div></section>
+          <form id="globalSettingsForm" class="global-settings">
+            <section class="table-card settings-card">
+              <div class="section-heading settings-heading"><div><h2>Výchozí hodnoty certifikátů</h2><p>Hodnoty použité jako výchozí konfigurace pro nové certifikáty.</p></div></div>
+              <div class="modal-body">
+                <div class="form-grid">
+                  <label class="field"><span>Výchozí platnost (dní) <i>*</i></span><input name="validDays" type="number" min="1" max="36500" required></label>
+                  <label class="field"><span>Výchozí práh obnovy (dní) <i>*</i></span><input name="renewThresholdDays" type="number" min="1" max="36500" required></label>
+                  <label class="field"><span>Výchozí organizace <i>*</i></span><input name="organizationName" maxlength="200" required></label>
+                  <label class="field"><span>Výchozí e-mail <i>*</i></span><input name="email" type="email" maxlength="200" required></label>
+                  <label class="field field-full"><span>Výchozí certifikační autorita <i>*</i></span><select name="caCertName" required></select></label>
+                </div>
+              </div>
+            </section>
+            <section class="table-card settings-card">
+              <div class="section-heading settings-heading"><div><h2>Daemon a upozornění</h2><p>Interval pravidelné obnovy a adresy pro oznámení.</p></div></div>
+              <div class="modal-body">
+                <div class="form-grid">
+                  <label class="field field-full"><span>Interval kontroly a obnovy (dní) <i>*</i></span><input name="renewIntervalDays" type="number" min="1" max="36500" required></label>
+                  <label class="field field-full"><span>LiveConfigReload</span><input name="liveConfigReload" maxlength="200" placeholder="Například on nebo cesta ke konfiguraci"><small>Volitelné nastavení opětovného načtení konfigurace podle ssl-manageru.</small></label>
+                </div>
+                <div class="webhook-section">
+                  <div class="webhook-section-heading"><div><h3>Notification webhooks</h3><p>Každý webhook může mít vlastní data a nastavení oznámení.</p></div><button class="button button-secondary" type="button" id="addWebhook">Přidat webhook</button></div>
+                  <div id="webhookList" class="webhook-list"></div>
+                  <p class="webhook-empty" id="emptyWebhooks">Žádné webhooky. Oznámení nebudou odesílána.</p>
+                </div>
+              </div>
+              <footer class="modal-footer"><button class="button button-primary" type="submit">Uložit nastavení</button></footer>
+            </section>
+            <p class="form-error" id="globalSettingsError" role="alert" hidden></p>
+          </form>
+          <footer class="page-footer"><span>SSL Manager <span class="footer-separator">·</span> Webové rozhraní</span><span>Výchozí hodnoty <span class="footer-separator">·</span> Daemon</span></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

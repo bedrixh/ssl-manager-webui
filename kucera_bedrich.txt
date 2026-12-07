@@ -1,0 +1,3 @@
+Webové rozhraní pro správu self signed SSL certifikátů (SSL Manager)
+
+Aplikace bude webové rozhraní sloužící ke správě self-signed SSL certifikátů. Uživatelé budou moci zadávat parametry pro nové certifikáty a nebo upravovat už zadané parametry, zobrazovat informace o certifikátech a rozhodovat kde má být ssl certifikát uložený. Webové rozhraní bude předávat informace, o tom jaké certifikáty vytvořit, s jakými parametry a kde, aplikaci která poběží na serveru a bude vytvářet, spravovat a obnovovat ssl certifikáty.

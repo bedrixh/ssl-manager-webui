@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>SSL Manager | Konfigurace</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm6 5v2"/></svg></span><span class="brand-copy"><strong>ssl<span>manager</span></strong><small>CERTIFICATE CONTROL</small></span></a>
+        <div class="nav-caption">SPRÁVA</div>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+          <a class="nav-item" href="index.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Úvod</a>
+          <a class="nav-item active" href="konfigurace.html"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v12H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>Konfigurace</a>
+          <a class="nav-item" href="nastaveni-ca.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2 4.5 2-1-9"/></svg>Certifikační autorita</a>
+          <a class="nav-item" href="nastaveni-certifikatu.html"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M18 12h3M3 12h3M12 3v3M12 18v3"/></svg>Nastavení certifikátů</a>
+          <a class="nav-item" href="nastaveni.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/></svg>Výchozí hodnoty a daemon</a>
+        </nav>
+        <div class="sidebar-bottom"><div class="profile"><div class="avatar">SM</div><div class="profile-copy"><strong>Správce</strong><small>Lokální prostředí</small></div></div></div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar"><div class="breadcrumbs"><span>Prostředí</span><span class="crumb-divider">/</span><strong>Konfigurace</strong></div><div class="topbar-right"><span class="demo-pill"><span></span> SSL-MANAGER.JSON</span></div></header>
+        <div class="page-wrap">
+          <section class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> EXPORTOVANÁ KONFIGURACE</div><h1>Konfigurace ke zkopírování</h1><p>Úplný JSON soubor připravený pro rozhraní nebo CLI ssl-manageru.</p></div>
+            <div class="config-buttons">
+              <button class="button button-secondary" id="importConfig" type="button">Import JSON</button>
+              <input id="configFile" type="file" accept=".json,application/json" hidden>
+              <button class="button button-secondary" id="copyConfig" type="button">Kopírovat JSON</button>
+              <button class="button button-primary" id="downloadConfig" type="button">Stáhnout JSON</button>
+            </div>
+          </section>
+
+          <section class="config-layout">
+            <aside class="config-summary">
+              <h2>Obsah konfigurace</h2>
+              <dl>
+                <div><dt>Autority</dt><dd id="configurationAuthorityCount">0 položek</dd></div>
+                <div><dt>Certifikáty</dt><dd id="configurationCertificateCount">0 položek</dd></div>
+                <div><dt>Interval démona</dt><dd id="configurationRenewInterval">7 dní</dd></div>
+                <div><dt>Formát</dt><dd>JSON</dd></div>
+              </dl>
+              <div class="copy-note"><strong>Kam konfiguraci uložit</strong><p>Soubor použijte jako vstup pro ssl-manager CLI na cílovém serveru.</p></div>
+              <div class="clear-config">
+                <strong>Smazat všechna data</strong>
+                <p>Odstraní certifikáty, certifikační autority, výchozí hodnoty i nastavení daemonu uložená v tomto prohlížeči.</p>
+                <button class="button button-danger" type="button" id="clearAllData">Smazat vše</button>
+              </div>
+            </aside>
+            <div class="code-card">
+              <header><div><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span></div><strong>ssl-manager.json</strong><span>AKTUÁLNÍ KONFIGURACE</span></header>
+              <p class="form-error" id="configurationError" role="alert" hidden></p>
+              <pre><code></code></pre>
+            </div>
+          </section>
+          <footer class="page-footer"><span>SSL Manager <span class="footer-separator">·</span> Webové rozhraní</span><span>Export konfiguračního souboru <span class="footer-separator">·</span> JSON</span></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
