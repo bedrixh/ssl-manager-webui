@@ -225,7 +225,7 @@
           <div class="form-grid">
             <label class="field"><span>Název</span><input name="webhookName" required maxlength="100"></label>
             <label class="field"><span>URL adresa</span><input name="webhookUrl" type="url" required placeholder="https://example.cz/webhook"></label>
-            <label class="field field-full"><span>PostData (JSON objekt)</span><textarea name="webhookPostData" rows="3" spellcheck="false"></textarea><small>Například {"event":"ssl-renewal"}. Hodnoty musí být textové řetězce.</small></label>
+            <label class="field field-full"><span>PostData (JSON objekt)</span><textarea name="webhookPostData" rows="3" spellcheck="false"></textarea><small>PostData může obsahovat proměnné ssl-manageru, například <code>{"text":"ssl-manager %status% - %message%"}</code>. Hodnoty musí být textové řetězce.</small></label>
           </div>
           <div class="webhook-options">
             <label><input name="notifyFail" type="checkbox"> Odeslat při neúspěchu</label>
