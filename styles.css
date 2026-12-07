@@ -66,6 +66,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin-bottom: 5px; color: #202c3e; font-family: Manrope, "Segoe UI", sans-serif; font-size: clamp(23px,2.2vw,29px); font-weight: 700; letter-spacing: -.8px; }
 .page-heading p, .section-heading p { margin-bottom: 0; color: #8994a5; font-size: 11px; }
+.storage-note { margin: -8px 0 18px; padding: 11px 13px; border-left: 3px solid #6f8cff; border-radius: 5px; color: #596982; background: #edf2ff; font-size: 10px; line-height: 1.55; }
+.storage-note strong { color: #354b75; }
 .button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid transparent; border-radius: 6px; font-size: 10px; font-weight: 600; white-space: nowrap; transition: background .15s, box-shadow .15s, border-color .15s; }
 .button svg { width: 15px; height: 15px; }
 .button-primary { color: #fff; background: #315cf5; box-shadow: 0 2px 4px #315cf526; }

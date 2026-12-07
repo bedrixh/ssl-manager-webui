@@ -4,7 +4,7 @@ Responzivní webové rozhraní pro přípravu konfigurace aplikace SSL Manager, 
 
 ## Spuštění
 
-Otevřete `index.html` v moderním prohlížeči, případně použijte již běžící lokální webový server. Data se ukládají do `localStorage` aktuálního prohlížeče a zařízení. Nový profil neobsahuje žádné serverové certifikáty.
+Otevřete `index.html` v moderním prohlížeči, případně použijte již běžící lokální webový server. Data se ukládají do `localStorage` pro danou webovou adresu a profil prohlížeče; nemají automatickou dobu expirace a zůstávají uložená, dokud je nesmažete v aplikaci nebo nevymažete data webu v prohlížeči. Nový profil neobsahuje žádné serverové certifikáty.
 
 ## Stránky a funkce
 
