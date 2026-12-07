@@ -36,17 +36,15 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .nav-item.active { color: #fff; background: #315cf522; box-shadow: inset 2px 0 #5478ff; }
 .nav-count { display: grid; min-width: 21px; height: 20px; place-items: center; margin-left: auto; border-radius: 6px; color: #aab7ca; background: #ffffff10; font-size: 10px; }
 .nav-soon { margin-left: auto; color: #68768a; font-size: 8px; font-weight: 700; letter-spacing: .5px; }
-.sidebar-bottom { margin-top: auto; }
+.sidebar-local-note { margin-top: auto; padding: 14px 9px 2px; border-top: 1px solid #ffffff12; color: #aab6c8; font-size: 10px; font-weight: 600; }
+.sidebar-local-note small { display: block; margin-top: 4px; color: #758399; font-size: 9px; font-weight: 400; }
 .connection-card { display: flex; align-items: center; gap: 10px; padding: 12px 9px; border: 1px solid #ffffff12; border-radius: 8px; background: #ffffff06; }
 .connection-icon { display: grid; width: 31px; height: 31px; flex: 0 0 auto; place-items: center; border-radius: 8px; color: #9eafff; background: #4e66cf20; }
 .connection-icon svg { width: 16px; height: 16px; }
-.connection-card div, .profile-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
-.connection-card strong, .profile-copy strong { color: #dce3ed; font-size: 10px; font-weight: 600; }
-.connection-card small, .profile-copy small { color: #758399; font-size: 9px; }
+.connection-card div { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.connection-card strong { color: #dce3ed; font-size: 10px; font-weight: 600; }
+.connection-card small { color: #758399; font-size: 9px; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e5ac57; box-shadow: 0 0 0 3px #e5ac571c; }
-.profile { display: flex; align-items: center; gap: 9px; margin-top: 16px; padding: 14px 4px 1px; border-top: 1px solid #ffffff12; }
-.avatar { display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid #6876a54d; border-radius: 50%; color: #d2d9ff; background: #36446a; font-size: 9px; font-weight: 700; }
-.profile-menu { padding-right: 5px; color: #718096; font-size: 13px; letter-spacing: 1px; }
 
 .main-content { min-height: 100vh; margin-left: 252px; }
 .topbar { display: flex; height: 65px; align-items: center; justify-content: space-between; padding: 0 48px; border-bottom: 1px solid #ebeff4; background: #fff; }
@@ -396,7 +394,7 @@ tbody tr:hover { background: #fbfcff; }
 @media (max-width: 620px) {
   .sidebar { position: relative; width: 100%; height: auto; transform: none; box-shadow: none; padding: 12px 15px; }
   .sidebar .brand { height: 38px; }
-  .nav-caption, .sidebar-bottom { display: none; }
+  .nav-caption, .sidebar-local-note { display: none; }
   .main-nav { grid-template-columns: repeat(4, minmax(74px, 1fr)); gap: 4px; margin-top: 10px; overflow-x: auto; }
   .nav-item { min-height: 38px; justify-content: center; gap: 5px; padding: 0 6px; text-align: center; font-size: 8px; }
   .nav-item svg { width: 14px; height: 14px; }
