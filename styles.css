@@ -416,3 +416,12 @@ tbody tr:hover { background: #fbfcff; }
 @media (max-width: 390px) {
   .home-page .stats-grid { grid-template-columns: 1fr; }
 }
+
+#authorityGrid, #certificateGrid { counter-reset: card; }
+#authorityGrid .certificate-editor, #certificateGrid .certificate-editor { counter-increment: card; }
+[data-authority-index]::before { content: "CERTIFIKAČNÍ AUTORITA " counter(card, decimal-leading-zero); }
+[data-certificate-index]::before { content: "KONFIGURACE " counter(card, decimal-leading-zero); }
+#webhookList { counter-reset: hook; }
+#webhookList .webhook-card { counter-increment: hook; }
+.webhook-card-header strong::before { content: "Webhook " counter(hook); }
+#authorityGrid:empty, #authorityGrid:not(:empty) + #emptyAuthorities, #webhookList:not(:empty) + #emptyWebhooks { display: none; }

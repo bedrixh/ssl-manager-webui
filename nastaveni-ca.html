@@ -29,14 +29,14 @@
         <div class="page-wrap">
           <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CERTIFIKAČNÍ AUTORITY</div><h1>Nastavení CA certifikátů</h1><p>Správa kořenových autorit používaných pro podpis serverových certifikátů.</p></div><button class="button button-primary" type="button" id="addAuthorityButton">Nová CA</button></section>
           <section class="certificate-grid" id="authorityGrid" aria-label="Certifikační autority"></section>
-          <div class="empty-state" id="emptyAuthorities" hidden>
+          <div class="empty-state" id="emptyAuthorities">
             <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2 4.5 2-1-9"/></svg></span>
             <h3>Žádné certifikační autority</h3>
             <p>Přidejte CA, která bude podepisovat vaše certifikáty.</p>
             <button class="button button-primary button-small" type="button" id="emptyAddAuthority">Přidat certifikační autoritu</button>
           </div>
           <template id="authorityCardTemplate">
-            <article class="certificate-editor">
+            <form class="certificate-editor">
               <header><div class="cert-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2 4.5 2-1-9"/></svg></div><div><span data-authority-index></span><h2></h2></div><span class="status-badge badge-active">Aktivní</span></header>
               <div class="form-grid">
                 <label class="field field-full"><span>Název autority</span><input name="name" required></label>
@@ -47,7 +47,7 @@
                 <label class="field"><span>Upozornit před expirací (dní)</span><input name="renewThreshold" type="number" min="1" required></label>
               </div>
               <footer class="editor-actions"><button class="button button-primary save-authority" type="button">Uložit</button><button class="button button-secondary delete-authority" type="button">Smazat</button></footer>
-            </article>
+            </form>
           </template>
           <footer class="page-footer"><span>SSL Manager <span class="footer-separator">·</span> Webové rozhraní</span><span>Certifikační autorita <span class="footer-separator">·</span> RootCA</span></footer>
         </div>

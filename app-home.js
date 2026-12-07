@@ -1,28 +1,18 @@
 (() => {
   "use strict";
-  const { getCertificates, getAuthorities, getConfigSettings, buildConfiguration, validateConfiguration } = window.SslManager;
+  const { el, txt, plural, getCertificates, getAuthorities, getConfigSettings } = window.SslManager;
 
-  function setupHomePage() {
-    const certificateCount = document.getElementById("homeCertificateCount");
-    if (!certificateCount) return;
-    const certificates = getCertificates();
-    const authorities = getAuthorities();
-    const settings = getConfigSettings();
-    certificateCount.textContent = String(certificates.length);
-    document.getElementById("homeCertificateStatus").textContent = certificates.length
-      ? `${certificates.length} uložených konfigurací`
-      : "Zatím žádné certifikáty";
-    document.getElementById("homeManagedStatus").textContent = certificates.length
-      ? `Stav: ${certificates.length} ${certificates.length === 1 ? "certifikát" : "certifikátů"}`
-      : "Stav: bez certifikátů";
-    document.getElementById("homeAuthorityCount").textContent = String(authorities.length);
-    document.getElementById("homeAuthorityStatus").textContent = authorities.length
-      ? "Certifikační autority jsou nastaveny"
-      : "Bez certifikační autority";
-    document.getElementById("homeRenewInterval").textContent =
-      `${settings.Daemon.RenewIntervalDays} ${settings.Daemon.RenewIntervalDays === 1 ? "den" : "dní"}`;
-    document.getElementById("homeExportStatus").textContent =
-      validateConfiguration(buildConfiguration()) ? "Konfigurace vyžaduje doplnění" : "Konfigurace je připravena";
-  }
-  window.SslManager.initializers.push(setupHomePage);
+  window.SslManager.initializers.push(() => {
+    if (!el("homeCertificateCount")) return;
+    const certs = getCertificates();
+    const auths = getAuthorities();
+    const days = getConfigSettings().Daemon.RenewIntervalDays;
+    txt("homeCertificateCount", String(certs.length));
+    txt("homeCertificateStatus", certs.length ? `${certs.length} uložených konfigurací` : "Zatím žádné certifikáty");
+    txt("homeManagedStatus", certs.length ? `Stav: ${plural(certs.length, "certifikát", "certifikátů")}` : "Stav: bez certifikátů");
+    txt("homeAuthorityCount", String(auths.length));
+    txt("homeAuthorityStatus", auths.length ? "Certifikační autority jsou nastaveny" : "Bez certifikační autority");
+    txt("homeRenewInterval", plural(days, "den", "dní"));
+    txt("homeExportStatus", auths.length ? "Konfigurace je připravena" : "Konfigurace vyžaduje doplnění");
+  });
 })();

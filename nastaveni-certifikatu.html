@@ -42,7 +42,7 @@
             <button class="button button-primary button-small" type="button" id="emptyAddCertificate">Přidat první certifikát</button>
           </div>
           <template id="certificateCardTemplate">
-            <article class="certificate-editor">
+            <form class="certificate-editor">
               <header><div class="cert-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5"/></svg></div><div><span data-certificate-index></span><h2></h2></div><span class="status-badge badge-active">Aktivní</span></header>
               <div class="form-grid">
                 <label class="field field-full"><span>Název certifikátu</span><input name="name"></label>
@@ -56,7 +56,7 @@
                 <label class="field"><span>Certifikační autorita</span><select name="authority"></select></label>
               </div>
               <footer class="editor-actions"><button class="button button-primary save-certificate" type="button">Uložit</button><button class="button button-secondary delete-certificate" type="button">Smazat</button></footer>
-            </article>
+            </form>
           </template>
           <footer class="page-footer"><span>SSL Manager <span class="footer-separator">·</span> Webové rozhraní</span><span>Certifikáty podepsané <span class="footer-separator">·</span> CA</span></footer>
         </div>
