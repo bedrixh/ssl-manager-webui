@@ -200,12 +200,15 @@ tbody tr:hover { background: #fbfcff; }
   th, td { padding-right: 9px; padding-left: 9px; }
 }
 @media (max-width: 800px) {
-  .sidebar { position: relative; width: 100%; height: auto; transform: none; box-shadow: none; padding: 12px 15px; }
+  .sidebar { position: relative; width: 100%; height: auto; transform: none; box-shadow: none; padding: 12px 15px 10px; border-bottom: 1px solid #ffffff12; }
   .sidebar .brand { height: 38px; }
   .nav-caption, .sidebar-local-note { display: none; }
-  .main-nav { grid-template-columns: repeat(4, minmax(74px, 1fr)); gap: 4px; margin-top: 10px; overflow-x: auto; }
-  .nav-item { min-height: 38px; justify-content: center; gap: 5px; padding: 0 6px; text-align: center; font-size: 8px; }
-  .nav-item svg { width: 14px; height: 14px; }
+  .main-nav { display: flex; gap: 7px; margin: 12px -15px 0; padding: 0 15px 2px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #ffffff30 transparent; }
+  .main-nav::-webkit-scrollbar { height: 3px; }
+  .main-nav::-webkit-scrollbar-thumb { border-radius: 3px; background: #ffffff30; }
+  .nav-item { min-height: 42px; flex: 0 0 auto; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid transparent; border-radius: 9px; font-size: 11px; white-space: nowrap; }
+  .nav-item svg { width: 16px; height: 16px; }
+  .nav-item.active { border-color: #5478ff35; box-shadow: none; }
   .main-content { margin-left: 0; }
   .topbar { height: 58px; justify-content: flex-start; gap: 9px; padding: 0 20px; }
   .menu-toggle { display: grid; }
