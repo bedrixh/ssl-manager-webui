@@ -58,7 +58,6 @@
     const emptyAddButton = el("emptyAddCertificate");
     const search = el("certificateSearch");
     const toolbar = search?.closest(".table-toolbar");
-    const countLabel = el("certificateCount");
 
     function updateEmptyState() {
       const cards = Array.from(grid.querySelectorAll(".certificate-editor"));
@@ -83,9 +82,6 @@
         emptyAddButton.hidden = false;
       }
       if (toolbar) toolbar.hidden = cards.length === 0;
-      countLabel.textContent = query
-        ? `${visible}/${cards.length} CERTIFIKÁTŮ`
-        : `${cards.length} ${cards.length === 1 ? "CERTIFIKÁT" : "CERTIFIKÁTŮ"}`;
     }
 
     updateEmptyState();
