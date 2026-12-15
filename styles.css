@@ -78,7 +78,9 @@ h1 { margin-bottom: 5px; color: #202c3e; font-family: Manrope, "Segoe UI", sans-
 .notice-icon svg { width: 15px; height: 15px; }
 .notice-close { margin-left: auto; padding: 0 4px; border: 0; color: #a68e65; background: transparent; font-size: 18px; line-height: 1; }
 .stats-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 31px; }
-.stat-card { min-height: 118px; padding: 15px 16px 13px; border: 1px solid #e9edf2; border-radius: 8px; background: #fff; box-shadow: 0 2px 5px #16274404; }
+.stat-card { display: block; min-height: 118px; padding: 15px 16px 13px; border: 1px solid #e9edf2; border-radius: 8px; color: inherit; background: #fff; box-shadow: 0 2px 5px #16274404; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.stat-card:hover { border-color: #cbd6f7; box-shadow: 0 5px 16px #1d2c4809; }
+.stat-card:focus-visible { outline: 2px solid #315cf5; outline-offset: 2px; }
 .stat-top { display: flex; align-items: center; justify-content: space-between; }
 .stat-label { color: #8591a2; font-size: 8px; font-weight: 700; letter-spacing: .85px; }
 .stat-icon { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 7px; }
